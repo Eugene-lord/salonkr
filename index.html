@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Запись в салон красоты</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/themes/material_green.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Запись в салон красоты</h1>
+        <p>Выберите удобное время и услугу</p>
+        
+        <form id="bookingForm">
+            <div class="form-group">
+                <label for="name">Ваше имя *</label>
+                <input type="text" id="name" name="name" required placeholder="Анна Иванова">
+            </div>
+            
+            <div class="form-group">
+                <label for="phone">Телефон *</label>
+                <input type="tel" id="phone" name="phone" required placeholder="+7 (999) 123-45-67">
+            </div>
+            
+            <div class="form-group">
+                <label for="date">Дата *</label>
+                <input type="text" id="date" name="date" required placeholder="Выберите дату" readonly>
+            </div>
+            
+            <div class="form-group">
+                <label for="time">Время *</label>
+                <div id="timeSlots" class="time-slots"></div>
+                <input type="hidden" id="time" name="time" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="service">Услуга *</label>
+                <select id="service" name="service" required>
+                    <option value="">Выберите услугу</option>
+                    <option value="Стрижка женская">Стрижка женская (1500 ₽)</option>
+                    <option value="Стрижка мужская">Стрижка мужская (1000 ₽)</option>
+                    <option value="Окрашивание">Окрашивание (3000 ₽)</option>
+                    <option value="Маникюр">Маникюр (1200 ₽)</option>
+                    <option value="Педикюр">Педикюр (1500 ₽)</option>
+                    <option value="Макияж">Макияж (2000 ₽)</option>
+                    <option value="Укладка">Укладка (800 ₽)</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="master">Предпочитаемый мастер</label>
+                <select id="master" name="master">
+                    <option value="">Любой мастер</option>
+                    <option value="Елена">Елена</option>
+                    <option value="Мария">Мария</option>
+                    <option value="Анна">Анна</option>
+                </select>
+            </div>
+            
+            <button type="submit" class="btn-submit" id="submitBtn">
+                <span class="btn-text">Записаться</span>
+                <span class="btn-loader" style="display: none;">Отправка...</span>
+            </button>
+        </form>
+        
+        <div id="message" class="message"></div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr/dist/l10n/ru.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
